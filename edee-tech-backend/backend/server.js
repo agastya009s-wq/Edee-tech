@@ -60,7 +60,7 @@ app.get("/api/health", (_req, res) => {
 app.use("/api/bookings", bookingsRoute);
 app.use("/api/contact", contactRoute);
 
-const frontendDir = path.join(__dirname, "..", "frontend");
+const frontendDir = path.join(__dirname, "..", "..", "edee-tech-frontend", "frontend");
 app.use(express.static(frontendDir, { index: "index.html", dotfiles: "deny" }));
 
 app.use("/api/*", (_req, res) => {
