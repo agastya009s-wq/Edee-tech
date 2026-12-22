@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edee Tech — AI Models & Workflow Automation</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>Edee Tech
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#industries">Industries</a>
+        <a href="#simulator">Live Demo</a>
+        <a href="#process">How It Works</a>
+        <a href="#contact" class="btn btn-sm btn-primary">Book a Call</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge">AI Engineering &amp; Business Automation</span>
+          <h1>Custom AI Models &amp; Smart Automation for Growing Businesses</h1>
+          <p class="hero-sub">
+            We build, train, and deploy custom AI agents that handle appointment bookings, client follow-ups, and repetitive workflows across clinics, shops, and enterprises.
+          </p>
+          <div class="hero-actions">
+            <a href="#simulator" class="btn btn-primary">Try Live Demo</a>
+            <a href="#contact" class="btn btn-outline">Request Custom Setup</a>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <strong>24/7</strong>
+              <span>Automated Handling</span>
+            </div>
+            <div>
+              <strong>&lt; 2s</strong>
+              <span>Avg. Booking Response</span>
+            </div>
+            <div>
+              <strong>Zero</strong>
+              <span>Missed Appointments</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pipeline-card">
+          <div class="card-header">
+            <span class="status-dot"></span>
+            <span>Live Workflow: Doctor Appointment Bot</span>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-tag">01</span>
+            <div>
+              <h4>Incoming Patient Request</h4>
+              <p>"Need a dental checkup tomorrow at 5 PM."</p>
+            </div>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-tag">02</span>
+            <div>
+              <h4>AI Intent &amp; Slot Check</h4>
+              <p>Checked Dr. Sharma's calendar — 5:00 PM open.</p>
+            </div>
+          </div>
+          <div class="pipeline-step active">
+            <span class="step-tag">03</span>
+            <div>
+              <h4>Instant Confirmation</h4>
+              <p>Slot locked. SMS &amp; WhatsApp reminder queued.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>What We Build</h2>
+          <p>Focused engineering for companies that want practical AI, not buzzwords.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Custom AI Model Training</h3>
+            <p>Fine-tuned models trained on your own business data, documents, and FAQs for accurate domain responses.</p>
+          </article>
+          <article class="card">
+            <h3>Appointment &amp; Booking Agents</h3>
+            <p>Automated scheduling for doctors, salons, consultants, and agencies with real-time slot verification.</p>
+          </article>
+          <article class="card">
+            <h3>Workflow &amp; API Automation</h3>
+            <p>Connect WhatsApp, email, CRM, and billing systems so leads and tasks move automatically without manual entry.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="industries" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Solutions by Industry</h2>
+          <p>Pick a category to see how Edee Tech automates daily operations.</p>
+        </div>
+
+        <div class="filter-tabs" id="industryTabs">
+          <button class="tab active" data-filter="all">All</button>
+          <button class="tab" data-filter="healthcare">Healthcare</button>
+          <button class="tab" data-filter="retail">Local Business</button>
+          <button class="tab" data-filter="corporate">Enterprise</button>
+        </div>
+
+        <div class="grid-3" id="industryGrid">
+          <article class="card industry-item" data-category="healthcare">
+            <span class="tag">Healthcare</span>
+            <h3>Clinic Appointment Engine</h3>
+            <p>Handles patient booking, rescheduling, and pre-visit reminders automatically.</p>
+          </article>
+          <article class="card industry-item" data-category="healthcare">
+            <span class="tag">Healthcare</span>
+            <h3>Lab Report Follow-ups</h3>
+            <p>Notifies patients as soon as reports are ready and offers doctor callback slots.</p>
+          </article>
+          <article class="card industry-item" data-category="retail">
+            <span class="tag">Local Business</span>
+            <h3>Salon &amp; Gym Bookings</h3>
+            <p>Instant slot confirmation via WhatsApp with automated no-show protection.</p>
+          </article>
+          <article class="card industry-item" data-category="retail">
+            <span class="tag">Local Business</span>
+            <h3>Order &amp; Inquiry Assistant</h3>
+            <p>Answers pricing, stock, and delivery timing questions round the clock.</p>
+          </article>
+          <article class="card industry-item" data-category="corporate">
+            <span class="tag">Enterprise</span>
+            <h3>Lead Qualification Bot</h3>
+            <p>Filters inbound leads, scores intent, and books demos straight into sales calendars.</p>
+          </article>
+          <article class="card industry-item" data-category="corporate">
+            <span class="tag">Enterprise</span>
+            <h3>Internal Document AI</h3>
+            <p>Private RAG assistant trained on SOPs, HR policies, and technical manuals.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Appointment Automation Simulator</h2>
+          <p>Test how our booking agent processes a real request in real time.</p>
+        </div>
+
+        <div class="sim-wrapper">
+          <form id="simForm" class="sim-form">
+            <label for="simService">Service Type</label>
+            <select id="simService" required>
+              <option value="Doctor Consultation">Doctor Consultation</option>
+              <option value="Dental Checkup">Dental Checkup</option>
+              <option value="Salon Appointment">Salon Appointment</option>
+              <option value="Business Strategy Call">Business Strategy Call</option>
+            </select>
+
+            <label for="simName">Full Name</label>
+            <input type="text" id="simName" maxlength="80" placeholder="e.g. Rahul Verma" required />
+
+            <label for="simSlot">Preferred Time Slot</label>
+            <select id="simSlot" required>
+              <option value="Tomorrow, 10:30 AM">Tomorrow, 10:30 AM</option>
+              <option value="Tomorrow, 2:00 PM">Tomorrow, 2:00 PM</option>
+              <option value="Tomorrow, 5:30 PM">Tomorrow, 5:30 PM</option>
+            </select>
+
+            <input type="text" id="simTrap" name="website" style="display:none;" tabindex="-1" autocomplete="off" />
+
+            <button type="submit" class="btn btn-primary btn-full">Run Automation</button>
+          </form>
+
+          <div class="sim-output" id="simOutput">
+            <div class="terminal-bar">
+              <span></span><span></span><span></span>
+              <small>automation-log</small>
+            </div>
+            <div class="terminal-body" id="simLog">
+              <p class="muted">Waiting for a booking request...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>How We Work</h2>
+          <p>A straightforward 4-step rollout built for reliability.</p>
+        </div>
+        <div class="grid-4">
+          <div class="step-box">
+            <span>01</span>
+            <h3>Audit</h3>
+            <p>We map out repetitive tasks and booking bottlenecks.</p>
+          </div>
+          <div class="step-box">
+            <span>02</span>
+            <h3>Train</h3>
+            <p>Your custom AI model is trained on real business rules.</p>
+          </div>
+          <div class="step-box">
+            <span>03</span>
+            <h3>Integrate</h3>
+            <p>We hook it into your calendar, WhatsApp, or website.</p>
+          </div>
+          <div class="step-box">
+            <span>04</span>
+            <h3>Monitor</h3>
+            <p>Continuous testing and tuning as your volume grows.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container contact-box">
+        <div>
+          <h2>Ready to automate your workflow?</h2>
+          <p>Tell us what you want to automate. We will reply with a practical technical plan.</p>
+        </div>
+        <form id="contactForm" class="contact-form">
+          <input type="text" id="contactName" maxlength="80" placeholder="Your Name" required />
+          <input type="email" id="contactEmail" maxlength="120" placeholder="Work Email" required />
+          <textarea id="contactMsg" rows="3" maxlength="1000" placeholder="Briefly describe the process or booking flow..." required></textarea>
+          <input type="text" id="contactTrap" name="company_url" style="display:none;" tabindex="-1" autocomplete="off" />
+          <button type="submit" class="btn btn-primary btn-full">Send Request</button>
+          <p id="contactStatus" class="form-status" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Edee Tech. All rights reserved.</p>
+      <p class="muted">AI Model Training &bull; Automation Systems</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
