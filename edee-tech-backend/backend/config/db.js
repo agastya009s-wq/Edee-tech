@@ -1,38 +1,48 @@
 const fs = require("fs");
 const path = require("path");
-const Database = require("better-sqlite3");
 
-const dbPath = process.env.DB_PATH || path.join(__dirname, "..", "data", "edee_tech.db");
-const dir = path.dirname(dbPath);
-
-if (!fs.existsSync(dir)) {
-  fs.mkdirSync(dir, { recursive: true });
+const dataDir = path.join(__dirname, "..", "data");
+if (!fs.existsSync(dataDir)) {
+  fs.mkdirSync(dataDir, { recursive: true });
 }
 
-const db = new Database(dbPath);
-db.pragma("journal_mode = WAL");
-db.pragma("foreign_keys = ON");
+function readJson(file) {
+  const fullPath = path.join(dataDir, file);
+  if (!fs.existsSync(fullPath)) return [];
+  try {
+    return JSON.parse(fs.readFileSync(fullPath, "utf8"));
+  } catch {
+    return [];
+  }
+}
 
-db.exec(`
-  CREATE TABLE IF NOT EXISTS bookings (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    ref_id TEXT UNIQUE NOT NULL,
-    name TEXT NOT NULL,
-    service TEXT NOT NULL,
-    slot TEXT NOT NULL,
-    ip_hash TEXT NOT NULL,
-    created_at TEXT NOT NULL DEFAULT (datetime('now'))
-  );
+function writeJson(file, rows) {
+  const fullPath = path.join(dataDir, file);
+  const tmpPath = `${fullPath}.tmp`;
+  fs.writeFileSync(tmpPath, JSON.stringify(rows, null, 2), "utf8");
+  fs.renameSync(tmpPath, fullPath);
+}
 
-  CREATE TABLE IF NOT EXISTS contact_requests (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    ticket_id TEXT UNIQUE NOT NULL,
-    name TEXT NOT NULL,
-    email TEXT NOT NULL,
-    message TEXT NOT NULL,
-    ip_hash TEXT NOT NULL,
-    created_at TEXT NOT NULL DEFAULT (datetime('now'))
-  );
-`);
-
-module.exports = db;
+module.exports = {
+  addBooking(entry) {
+    const rows = readJson("bookings.json");
+    const record = { id: rows.length + 1, ...entry, created_at: new Date().toISOString() };
+    rows.unshift(record);
+    writeJson("bookings.json", rows);
+    return record;
+  },
+  getBookings(limit = 100) {
+    return readJson("bookings.json").slice(0, limit);
+  },
+  addContact(entry) {
+    const rows = readJson("contacts.json");
+    const record = { id: rows.length + 1, ...entry, created_at: new Date().toISOString() };
+    rows.unshift(record);
+    writeJson("contacts.json", rows);
+    return record;
+  },
+  getContacts(limit = 100) {
+    return readJson("contacts.json").slice(0, limit);
+  }
+};
+   
